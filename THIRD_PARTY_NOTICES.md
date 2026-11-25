@@ -20,7 +20,7 @@ not support.
 
 - Project: FFmpeg
 - Source: `third_party/ffmpeg/ffmpeg-9.0.2.tar.xz` (unmodified release tarball)
-- Build: `tools/build-ffmpeg.sh` (LGPL-only, decode-only, no GPL or nonfree parts)
+- Build: `tools/build-ffmpeg.sh` (LGPL-only, decode-only, audio decoders only, no GPL or nonfree parts)
 - Bundled as: shared libraries in `MPlayer.app/Contents/Frameworks`, which can be
   rebuilt and replaced
 - License: GNU Lesser General Public License 2.1 or later

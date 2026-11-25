@@ -25,7 +25,12 @@ for ARCH in arm64 x86_64; do
     rm -rf "$SRC" "$PREFIX"
     mkdir -p "$SRC"
     tar -xf "$TARBALL" -C "$SRC" --strip-components 1
-    EXTRA=()
+    # MPlayer only decodes audio, so keep the decoders listed between "audio codecs" and "subtitles" in
+    # allcodecs.c (audio, PCM, DPCM and ADPCM) plus the AudioToolbox ones. Demuxers stay complete so audio
+    # inside any container still plays; swscale stays because FFPlayer.mm is shared with MVista.
+    DECODERS="$(awk '/\/\* audio codecs \*\//{a=1} /\/\* subtitles \*\//{a=0} a||/_at_decoder;/' \
+        "$SRC/libavcodec/allcodecs.c" | sed -n 's/.*ff_\([a-z0-9_]*\)_decoder;.*/\1/p' | paste -sd, -)"
+    EXTRA=(--disable-decoders --enable-decoder="$DECODERS")
     if [ "$ARCH" != "$(uname -m)" ]; then EXTRA+=(--enable-cross-compile); fi
     (
         cd "$SRC"

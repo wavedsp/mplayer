@@ -100,10 +100,21 @@ any time.
 
 ## Build
 
-Requires macOS 12 or later, Xcode command-line tools and CMake. The first build
-runs `tools/build-ffmpeg.sh` (needs `nasm`, e.g. `brew install nasm`), which builds
-a universal, decode-only FFmpeg into `third_party/ffmpeg/install`; later builds
-reuse it.
+Requirements:
+
+- macOS 12 or later
+- Xcode command-line tools (`xcode-select --install`)
+- CMake 3.20 or later (`brew install cmake`)
+- `nasm` (`brew install nasm`), needed by FFmpeg's x86_64 assembly. The first
+  build runs `tools/build-ffmpeg.sh`, which compiles a universal (arm64 and
+  x86_64) FFmpeg into `third_party/ffmpeg/install`, so `nasm` is needed even on
+  Apple silicon and for arm64-only app builds. Without it FFmpeg's configure
+  stops with `nasm not found or too old`. Later builds reuse the installed
+  libraries and do not need `nasm` again; delete `third_party/ffmpeg/install`
+  to rebuild FFmpeg. The build is decode-only with audio decoders only; every
+  demuxer is kept, so audio inside any container still plays.
+- An internet connection for that first FFmpeg build, unless
+  `third_party/ffmpeg/ffmpeg-9.0.2.tar.xz` is already present
 
 ```sh
 ./build.sh
